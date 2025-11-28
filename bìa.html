@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bìa Báo cáo - Hệ thống EMR CHIDAT</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --bg: linear-gradient(180deg,#667eea,#f093fb);
+      --card:#ffffff;
+      --accent:#4f46e5;
+      --text:#0f1724;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      padding:24px;
+    }
+    .cover {
+      width:100%;
+      max-width:900px;
+      background:var(--card);
+      border-radius:16px;
+      padding:40px;
+      box-shadow:0 20px 50px rgba(12,16,40,0.25);
+      text-align:center;
+    }
+    .logo-img{ width:96px; height:96px; object-fit:cover; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+    h1{ margin:18px 0 6px; font-size:1.6rem; letter-spacing:0.6px; color:var(--accent); }
+    h2{ margin:6px 0 18px; font-size:1.05rem; color:#334155; font-weight:700; }
+    .meta{ text-align:left; margin:24px auto; max-width:640px; font-size:1rem; color:#334155; line-height:1.6; }
+    .meta dt{ font-weight:800; margin-top:10px; color:#111827; }
+    .meta dd{ margin:4px 0 0 0; color:#374151; }
+    .foot { margin-top:26px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700; cursor:pointer; border:0; }
+    .btn.primary{ background:linear-gradient(90deg,#667eea,#764ba2); color:white; }
+    .btn.ghost{ background:transparent; border:1px solid rgba(15,23,42,0.06); color:#374151; }
+    @media print{
+      body{ background:white }
+      .btn, .foot { display:none !important; }
+      .cover{ box-shadow:none; border-radius:0; padding:20mm; }
+    }
+    /* === DARK MODE HOÀN HẢO CHO cover.html - DỄ ĐỌC 100% === */
+body.dark-mode {
+    background: linear-gradient(135deg, #121212 0%, #1a1a2e 50%, #16213e 100%);
+    color: #f5f5f5 !important;
+}
+
+body.dark-mode .cover {
+    background: rgba(25, 25, 35, 0.98) !important;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(70, 70, 100, 0.4) !important;
+    color: #f5f5f5 !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Chữ trắng rõ ràng */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode .meta dt,
+body.dark-mode .meta dd {
+    color: #ffffff !important;
+}
+
+body.dark-mode h1 {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode h2 {
+    color: #c4b5fd !important;
+}
+
+body.dark-mode .meta dt {
+    color: #a78bfa !important;
+    font-weight: 800;
+}
+
+body.dark-mode .meta dd {
+    color: #e0e0ff !important;
+}
+
+/* Nút */
+body.dark-mode .btn.primary {
+    background: linear-gradient(90deg, #667eea, #764ba2) !important;
+    color: white !important;
+    opacity: 0.95;
+}
+
+body.dark-mode .btn.primary:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+body.dark-mode .btn.ghost {
+    background: transparent !important;
+    border: 1px solid rgba(120, 120, 200, 0.3) !important;
+    color: #e0e0ff !important;
+}
+
+body.dark-mode .btn.ghost:hover {
+    background: rgba(70, 70, 100, 0.5) !important;
+    color: white !important;
+}
+
+/* In ấn vẫn đẹp */
+@media print {
+    body.dark-mode,
+    body.dark-mode .cover {
+        background: white !important;
+        color: black !important;
+    }
+    body.dark-mode h1,
+    body.dark-mode h2,
+    body.dark-mode .meta dt,
+    body.dark-mode .meta dd {
+        color: black !important;
+        -webkit-text-fill-color: black !important;
+    }
+    body.dark-mode .btn { display: none !important; }
+}
+  </style>
+</head>
+<body>
+  <main class="cover" role="main" aria-label="Trang bìa báo cáo">
+    <img src="https://phuongnamvina.com/img_data/images/logo-benh-vien.jpg" alt="Logo CHIDAT" class="logo-img" loading="lazy">
+    <h1>HOSPITAL CHIDAT</h1>
+    <h2>BÁO CÁO BÀI TẬP LỚN — HỆ THỐNG QUẢN LÝ HỒ SƠ BỆNH ÁN ĐIỆN TỬ</h2>
+
+    <dl class="meta">
+      <dt>Họ và tên:</dt><dd>Nguyễn Chí Đạt</dd>
+      <dt>Mã sinh viên:</dt><dd>1971020091</dd>
+      <dt>Lớp:</dt><dd>CNTT 19-07</dd>
+      <dt>Giảng viên bộ môn:</dt><dd>Tạ Chí Hiếu</dd>
+      <dt>Tên đề tài / Mã đề:</dt><dd>Hệ thống quản lý hồ sơ bệnh án điện tử — [210]</dd>
+      <dt>Ngày nộp:</dt><dd>[NGÀY/THÁNG/NĂM]</dd>
+    </dl>
+
+    <div class="foot">
+      <button class="btn primary" onclick="window.print()" title="In hoặc lưu thành PDF"><i class="fas fa-print"></i> In / Lưu PDF</button>
+      <a class="btn ghost" href="index.html" title="Quay về Trang chủ"><i class="fas fa-arrow-left"></i> Về Trang chủ</a>
+    </div>
+  </main>
+  <script>
+    function toggleDarkMode() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', isDark);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const isDark = localStorage.getItem('darkMode') === 'true';
+        document.body.classList.toggle('dark-mode', isDark);
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) toggle.checked = isDark;
+    });
+</script>
+</body>
+</html>

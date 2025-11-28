@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ Bệnh án - EMR</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --danger: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --info: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --card-bg: rgba(255,255,255,0.95);
+            --shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+ /* Logo ảnh */
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: inherit;
+        }
+        .logo-img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .notification:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .profile-header {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .profile-info h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-meta {
+            color: #7f8c8d;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(79,172,254,0.4); }
+
+        .btn-danger { 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+        }
+ /* Avatar bệnh nhân - MỚI */
+        .profile-header-enhanced {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .patient-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            flex-shrink: 0;
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            flex-shrink: 0;
+        }
+
+        .profile-info h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-meta {
+            color: #7f8c8d;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102,126,234,0.4); }
+
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(79,172,254,0.4); }
+
+        .btn-danger { 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        /* Doctors Team Section - MỚI */
+        .doctors-team {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f0f0f0;
+            flex-shrink: 0;
+        }
+
+        .doctor-info {
+            flex: 1;
+        }
+
+        .doctor-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .doctor-specialty {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-rating {
+            color: #27ae60;
+            font-size: 0.85rem;
+        }
+
+        .doctor-rating i {
+            color: #f39c12;
+        }
+
+        .doctor-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+        /* Lab Results */
+        .lab-results {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .lab-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .lab-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .lab-item.normal { border-top: 5px solid var(--success); }
+        .lab-item.warning { border-top: 5px solid var(--warning); }
+        .lab-item.danger { border-top: 5px solid var(--danger); }
+
+        .lab-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .lab-normal { color: #27ae60; }
+        .lab-warning { color: #f39c12; }
+        .lab-danger { color: #e74c3c; }
+
+        /* Timeline */
+        .timeline {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+        .timeline-item:nth-child(even) { flex-direction: row; }
+
+        .timeline-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 45%;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -10px;
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer (copy từ index, không thêm HTML) */
+        .site-footer {
+            margin-top: 40px;
+            background: linear-gradient(180deg, rgba(247,250,255,0.96), rgba(240,242,255,0.96));
+            border-top: 1px solid rgba(79,70,229,0.06);
+            padding: 32px 0;
+            color: #334155;
+            box-shadow: 0 -6px 30px rgba(15,23,42,0.04);
+            border-radius: 12px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            align-items: start;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-contact, .footer-links, .footer-about {
+            min-width: 180px;
+            max-width: 420px;
+        }
+
+        .footer-contact h4,
+        .footer-links h4,
+        .footer-about h4 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #4f46e5;
+            letter-spacing: 0.2px;
+        }
+
+        .footer-contact p, .footer-about p {
+            margin: 6px 0;
+            color: #475569;
+            font-size: 0.97rem;
+            line-height: 1.45;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #334155;
+            text-decoration: none;
+            margin: 6px 0;
+            font-weight: 700;
+            transition: color .14s ease, transform .12s ease;
+        }
+        .footer-links a:hover {
+            color: #4f46e5;
+            transform: translateX(4px);
+        }
+
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 22px rgba(79,70,229,0.08);
+            transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+            opacity: 0.98;
+        }
+        .social a.facebook { background: #3b5998; }
+        .social a.twitter  { background: #1da1f2; }
+        .social a.linkedin { background: #0a66c2; }
+        .social a:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(79,70,229,0.12); opacity: 1; }
+
+        .footer-bottom {
+            margin-top: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.92rem;
+            border-top: 1px dashed rgba(15,23,42,0.04);
+            padding-top: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .footer-grid { gap: 16px; padding: 0 16px; }
+            .site-footer { padding: 24px 0; }
+        }
+        /* ==================== MOBILE COMPACT & HÀI HÒA - CHỈ DÀNH CHO ĐIỆN THOẠI ==================== */
+@media (max-width: 768px) {
+    body { padding: 12px 0 !important; }
+    .container { padding: 0 12px !important; }
+
+    /* 1. Header + Avatar: Gọn, xếp dọc */
+    .profile-header {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;
+        padding: 1.2rem !important;
+        gap: 1rem;
+    }
+    .profile-header-enhanced { flex-direction: column; gap: 0.8rem; }
+    .patient-avatar { width: 80px !important; height: 80px !important; }
+    .profile-info h1 { font-size: 1.35rem !important; margin: 0.5rem 0 !important; }
+    .profile-meta { 
+        flex-direction: column !important; 
+        gap: 0.4rem !important; 
+        font-size: 0.88rem !important; 
+    }
+    .profile-header > div:last-child {
+        display: flex; flex-direction: column; gap: 0.6rem; width: 100%;
+    }
+    .btn {
+        padding: 9px 14px !important;
+        font-size: 0.88rem !important;
+        border-radius: 20px !important;
+    }
+
+    /* 2. Tất cả card: Padding nhỏ, margin nhỏ */
+    .lab-results, .timeline {
+        padding: 1.1rem !important;
+        margin-bottom: 1.3rem !important;
+        border-radius: 16px !important;
+    }
+    .lab-results h2, .timeline h2 { 
+        font-size: 1.18rem !important; 
+        margin-bottom: 0.8rem !important; 
+    }
+
+    /* 3. Grid → 1 cột, card nhỏ */
+    .lab-grid, .doctors-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem !important;
+    }
+    .lab-item {
+        padding: 0.9rem !important;
+        border-radius: 12px !important;
+    }
+    .lab-value { font-size: 1.7rem !important; margin-bottom: 0.3rem !important; }
+    .lab-item h3 { font-size: 0.98rem !important; margin: 0.3rem 0 !important; }
+    .lab-item p, .lab-item span { font-size: 0.84rem !important; }
+
+    /* 4. Timeline: Gọn, đều 1 bên */
+    .timeline::before { left: 12px !important; width: 3px !important; }
+    .timeline-item { 
+        flex-direction: row !important; 
+        margin-bottom: 1rem !important; 
+        padding-left: 32px !important;
+    }
+    .timeline-content {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0.85rem !important;
+        font-size: 0.86rem !important;
+        border-radius: 12px !important;
+    }
+    .timeline-content::before {
+        left: -9px !important;
+        top: 14px !important;
+        width: 14px !important;
+        height: 14px !important;
+    }
+    .timeline-date { font-size: 0.78rem !important; }
+
+    /* 5. Biểu đồ: Nhỏ, gọn */
+    .chart-bar .bar { width: 26px !important; }
+    .chart-bar p { font-size: 0.78rem !important; }
+    .chart-bar .value { font-size: 0.82rem !important; }
+    .chart-bar .bar::after { display: none !important; } /* Ẩn tooltip trên mobile */
+    .chart-container { height: 160px !important; }
+
+    /* 6. Lịch hẹn & Bác sĩ gợi ý */
+    .lab-results[style*="display: flex"] > div {
+        padding: 1.1rem !important;
+        min-width: 10% !important;
+    }
+    .lab-results[style*="display: flex"] h3 { font-size: 1.1rem !important; }
+    .lab-results[style*="display: flex"] p { font-size: 0.88rem !important; }
+
+    /* 7. Danh sách bác sĩ */
+    .doctors-grid { gap: 0.8rem !important; }
+    .doctor-card {
+        padding: 0.85rem !important;
+        gap: 0.8rem;
+    }
+    .doctor-avatar { width: 52px !important; height: 52px !important; }
+    .doctor-name { font-size: 0.98rem !important; }
+    .doctor-specialty, .doctor-rating { font-size: 0.82rem !important; }
+    .btn-small { padding: 5px 9px !important; font-size: 0.78rem !important; }
+
+    /* 8. Footer: Gọn, xếp dọc */
+    .site-footer { padding: 1.4rem 0 !important; margin-top: 1.5rem !important; }
+    .footer-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.3rem !important;
+        text-align: center;
+        font-size: 0.88rem !important;
+    }
+    .social { justify-content: center; gap: 8px; margin-top: 0.6rem; }
+    .social a { width: 34px !important; height: 34px !important; font-size: 0.88rem !important; }
+    .footer-bottom { font-size: 0.78rem !important; padding-top: 0.8rem !important; }
+
+    /* 9. Tắt hover nặng */
+    * { transition: none !important; }
+    .btn:hover, .lab-item:hover, .doctor-card:hover, .chart-bar:hover {
+        transform: none !important;
+        box-shadow: var(--shadow) !important;
+    }
+}
+
+/* Mobile nhỏ hơn (<480px) */
+@media (max-width: 480px) {
+    .patient-avatar { width: 70px !important; height: 70px !important; }
+    .profile-info h1 { font-size: 1.28rem !important; }
+    .lab-value { font-size: 1.55rem !important; }
+    .btn { padding: 8px 12px !important; font-size: 0.84rem !important; }
+}
+/* ==================== THÔNG TIN CƠ BẢN - GỌN & HÀI HÒA TRÊN MOBILE ==================== */
+@media (max-width: 768px) {
+    /* Chỉ áp dụng cho phần "Thông tin cơ bản" */
+    .lab-results:first-of-type {
+        padding: 1rem !important;
+        margin-bottom: 1.3rem !important;
+    }
+
+    .lab-results:first-of-type .lab-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0.65rem !important;
+    }
+
+    .lab-results:first-of-type .lab-item {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.9rem;
+        padding: 0.75rem 0.9rem !important;
+        border-radius: 11px !important;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        border-left: 4px solid;
+        transition: none;
+    }
+
+    /* Màu viền theo trạng thái */
+    .lab-results:first-of-type .lab-item.normal { border-left-color: #27ae60; }
+    .lab-results:first-of-type .lab-item.warning { border-left-color: #f39c12; }
+    .lab-results:first-of-type .lab-item.danger { border-left-color: #e74c3c; }
+
+    /* Giá trị lớn + icon */
+    .lab-results:first-of-type .lab-value {
+        font-size: 1.52rem !important;
+        font-weight: 700;
+        margin: 0 !important;
+        min-width: 52px;
+        color: #2c3e50;
+    }
+
+    /* Tiêu đề nhỏ gọn */
+    .lab-results:first-of-type .lab-item h3 {
+        font-size: 0.96rem !important;
+        font-weight: 600;
+        margin: 0 !important;
+        color: #2c3e50;
+        flex: 1;
+    }
+
+    /* Đơn vị / trạng thái nhỏ */
+    .lab-results:first-of-type .lab-item p,
+    .lab-results:first-of-type .lab-item span {
+        font-size: 0.82rem !important;
+        margin: 0.15rem 0 0 !important;
+        color: #555;
+        font-weight: 500;
+    }
+
+    /* Dị ứng: nổi bật, vẫn gọn */
+    .lab-results:first-of-type .lab-item.warning {
+        flex-direction: row;
+        text-align: left;
+        background: linear-gradient(135deg, #fff8e1, #fff3c4);
+    }
+    .lab-results:first-of-type .lab-item.warning .lab-value {
+        font-size: 1.7rem !important;
+        color: #e67e22;
+    }
+    .lab-results:first-of-type .lab-item.warning span {
+        color: #d35400 !important;
+        font-weight: 700;
+    }
+}
+
+/* Mobile nhỏ hơn (<480px) */
+@media (max-width: 480px) {
+    .lab-results:first-of-type .lab-value { font-size: 1.45rem !important; }
+    .lab-results:first-of-type .lab-item h3 { font-size: 0.93rem !important; }
+    .lab-results:first-of-type .lab-item p { font-size: 0.80rem !important; }
+}
+/* === DARK MODE - HOÀN HẢO CHO PROFILE.HTML === */
+body.dark-mode {
+    background: linear-gradient(135deg, #121212 0%, #1a1a2e 50%, #16213e 100%);
+    color: #f5f5f5 !important;
+}
+
+body.dark-mode .header,
+body.dark-mode .profile-header,
+body.dark-mode .lab-results,
+body.dark-mode .timeline,
+body.dark-mode .site-footer,
+body.dark-mode .doctor-card,
+body.dark-mode .lab-item,
+body.dark-mode .timeline-content {
+    background: rgba(25, 25, 35, 0.98) !important;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(70, 70, 100, 0.4) !important;
+    color: #f5f5f5 !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode h4, body.dark-mode h5, body.dark-mode p,
+body.dark-mode span, body.dark-mode strong, body.dark-mode small,
+body.dark-mode .profile-info h1,
+body.dark-mode .profile-meta span,
+body.dark-mode .lab-value,
+body.dark-mode .timeline-date,
+body.dark-mode .doctor-name,
+body.dark-mode .doctor-specialty,
+body.dark-mode .btn {
+    color: #ffffff !important;
+}
+
+body.dark-mode .lab-item.normal { border-left-color: #4facfe !important; }
+body.dark-mode .lab-item.warning { border-left-color: #f39c12 !important; }
+body.dark-mode .lab-item.danger { border-left-color: #e74c3c !important; }
+
+body.dark-mode .lab-value { color: #4facfe !important; }
+body.dark-mode .lab-item.warning .lab-value { color: #f39c12 !important; }
+
+body.dark-mode .btn {
+    opacity: 0.95;
+}
+body.dark-mode .btn:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+body.dark-mode .chart-bar .bar {
+    background: linear-gradient(to top, #43e97b, #38f9d7) !important;
+}
+body.dark-mode .chart-bar p,
+body.dark-mode .chart-bar .value {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .timeline::before {
+    background: #667eea !important;
+}
+
+body.dark-mode .footer-contact h4,
+body.dark-mode .footer-links h4,
+body.dark-mode .footer-about h4 {
+    color: #a78bfa !important;
+}
+
+body.dark-mode .footer-links a {
+    color: #e0e0ff !important;
+}
+body.dark-mode .footer-links a:hover {
+    color: #c4b5fd !important;
+}
+
+body.dark-mode .footer-bottom {
+    color: #bbbbbb !important;
+    border-top: 1px dashed rgba(120, 120, 200, 0.2);
+}
+
+body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+    background: rgba(50, 50, 70, 0.9) !important;
+    border: 1px solid #666 !important;
+    color: #ffffff !important;
+}
+.user-info { text-align: right; }
+.user-name { font-weight: bold; font-size: 1rem; color: #2c3e50; }
+.user-role { font-size: 0.9rem; opacity: 0.7; color: #555; }
+
+body.dark-mode .user-name { color: #ffffff !important; }
+body.dark-mode .user-role { color: #e0e0ff !important; opacity: 0.85 !important; }
+/* === SỬA BIỂU ĐỒ + LỊCH HẸN TRONG DARK MODE === */
+body.dark-mode .chart-bar .bar {
+    background: linear-gradient(to top, #43e97b, #38f9d7) !important;
+}
+
+body.dark-mode .chart-bar p,
+body.dark-mode .chart-bar .value {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .chart-bar .bar::after {
+    background: #2c3e50 !important;
+    color: #ffffff !important;
+}
+
+/* === LỊCH HẸN & BÁC SĨ GỢI Ý === */
+body.dark-mode .lab-results[style*="display: flex"] > div,
+body.dark-mode .lab-results > div[style*="background: white"] {
+    background: rgba(35, 35, 50, 0.95) !important;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(80, 80, 120, 0.4) !important;
+    color: #f5f5f5 !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .lab-results[style*="display: flex"] h3,
+body.dark-mode .lab-results[style*="display: flex"] p,
+body.dark-mode .lab-results[style*="display: flex"] strong,
+body.dark-mode .lab-results[style*="display: flex"] small {
+    color: #ffffff !important;
+}
+
+body.dark-mode .lab-results[style*="display: flex"] .btn {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+body.dark-mode .lab-results[style*="display: flex"] .btn-success {
+    background: var(--success) !important;
+}
+/* === NAV TABS HÀI HÒA & ĐỒNG BỘ DARK MODE === */
+.nav-tabs {
+    margin: 1rem 0;
+}
+
+.nav-tabs .container {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1rem;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    min-width: max-content;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #2c3e50;
+    background: transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    background: rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.nav-links a.active {
+    background: var(--primary);
+    color: white !important;
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.3);
+}
+
+/* === DARK MODE CHO NAV TABS === */
+body.dark-mode .nav-tabs .container {
+    background: rgba(25, 25, 35, 0.98) !important;
+    border: 1px solid rgba(70, 70, 100, 0.4) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .nav-links a {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .nav-links a:hover {
+    background: rgba(102, 126, 234, 0.25) !important;
+}
+
+body.dark-mode .nav-links a.active {
+    background: linear-gradient(90deg, #667eea, #764ba2) !important;
+    color: white !important;
+}
+    </style>
+</head>
+<body>
+    <!-- === HEADER VỚI LOGO & TÊN BỆNH VIỆN === -->
+     <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://phuongnamvina.com/img_data/images/logo-benh-vien.jpg" alt="Bệnh viện CHIDAT" class="logo-img">
+                    <span class="brand"><i class="fas fa-heartbeat" aria-hidden="true"></i> HOSPITAL CHIDAT</span>
+                </div>
+    </header>
+    <!-- NAV TABS -->
+<nav class="nav-tabs">
+    <div class="container">
+        <ul class="nav-links">
+            <li><a href="bìa.html"><i class="fas fa-book-open"></i> Bìa</a></li>
+            <li><a href="index.html"><i class="fas fa-tachometer-alt"></i>Trang chủ</a></li>
+            <li><a href="profile.html" class="active"><i class="fas fa-user-md"></i> Hồ sơ</a></li>
+            <li><a href="sharing.html"><i class="fas fa-share-alt"></i> Chia sẻ</a></li>
+            <li><a href="settinga.html"><i class="fas fa-cog"></i> Cài đặt</a></li>
+        </ul>
+    </div>
+</nav>
+                <!-- Header với Avatar bệnh nhân -->
+        <div class="profile-header">
+            <div class="profile-header-enhanced">
+                <img src="https://anhdephd.vn/wp-content/uploads/2022/04/avatar-trang-1.jpg" 
+                     alt="Trần Khánh Nhung" 
+                     class="patient-avatar">
+                
+                <div class="profile-info">
+                    <h1><i class="fas fa-user-md"></i> Trần Khánh Nhung</h1>
+                    <div class="profile-meta">
+                        <span><i class="fas fa-id-card"></i> Bệnh Nhân-Premium-001234</span>
+                        <span><i class="fas fa-calendar"></i> Ngày tháng năm sinh: 17/11/2007</span>
+                        <span><i class="fas fa-map-marker-alt"></i> TP. Hà Nội</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <button class="btn btn-primary" onclick="editProfile()">
+                    <i class="fas fa-edit"></i> Chỉnh sửa
+                </button>
+                <button class="btn btn-danger">
+                    <i class="fas fa-print"></i> In hồ sơ
+                </button>
+            </div>
+        </div>
+<!-- ===> THÊM PHẦN THÔNG TIN CƠ BẢN <=== -->
+<div class="lab-results" style="margin-bottom: 2rem;">
+    <h2><i class="fas fa-user-circle"></i> Thông tin cơ bản</h2>
+    <div class="lab-grid">
+        <!-- Chiều cao -->
+        <div class="lab-item normal">
+            <div class="lab-value" style="font-size: 2rem; color: #667eea;">150</div>
+            <h3>Chiều cao</h3>
+            <p>cm</p>
+        </div>
+        <!-- Cân nặng -->
+        <div class="lab-item normal">
+            <div class="lab-value" style="font-size: 2rem; color: #667eea;">49</div>
+            <h3>Cân nặng</h3>
+            <p>kg</p>
+        </div>
+        <!-- BMI -->
+        <div class="lab-item normal" id="bmi-item">
+            <div class="lab-value" id="bmi-value" style="font-size: 2rem; color: #27ae60;">21.3</div>
+            <h3>Chỉ số BMI</h3>
+            <p id="bmi-status">Bình thường</p>
+        </div>
+        <!-- Nhóm máu -->
+        <div class="lab-item" style="border-top: 5px solid #e74c3c;">
+            <div class="lab-value" style="font-size: 2rem; color: #e74c3c;">A+</div>
+            <h3>Nhóm máu</h3>
+            <p>Rh dương</p>
+        </div>
+        <!-- Dị ứng -->
+        <div class="lab-item warning">
+            <div class="lab-value" style="font-size: 1.8rem; color: #f39c12;">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Dị ứng thuốc</h3>
+            <p style="font-size: 0.9rem; line-height: 1.4;">Penicillin, Aspirin</p>
+            <span style="color: #e67e22; font-weight: bold; font-size: 0.85rem;">Cảnh báo bác sĩ!</span>
+        </div>
+    </div>
+</div>
+        <div class="lab-results">
+            <h2><i class="fas fa-flask"></i> Kết quả xét nghiệm gần nhất</h2>
+            <div class="lab-grid">
+                <div class="lab-item normal">
+                    <div class="lab-value lab-normal">7.2%</div>
+                    <h3>HbA1c</h3>
+                    <p>Đường huyết trung bình</p>
+                    <span style="color: #27ae60; font-weight: bold;">Bình thường</span>
+                </div>
+                <div class="lab-item normal">
+                    <div class="lab-value lab-normal">120/80</div>
+                    <h3>Huyết áp</h3>
+                    <p>mmHg</p>
+                    <span style="color: #27ae60; font-weight: bold;">Bình thường</span>
+                </div>
+                <div class="lab-item warning">
+                    <div class="lab-value lab-warning">130 mg/dL</div>
+                    <h3>Cholesterol</h3>
+                    <p>Tổng cholesterol</p>
+                    <span style="color: #f39c12; font-weight: bold;">Cao</span>
+                </div>
+                <div class="lab-item normal">
+                    <div class="lab-value lab-normal">72</div>
+                    <h3>Nhịp tim</h3>
+                    <p>bpm</p>
+                    <span style="color: #27ae60; font-weight: bold;">Bình thường</span>
+                </div>
+            </div>
+        </div>
+
+<!-- ===> KẾT THÚC PHẦN MỚI <=== -->
+        <div class="timeline">
+            <h2><i class="fas fa-history"></i> Lịch sử khám bệnh</h2>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">15/10/2025</div>
+                    <h3>Khám nội tiết - BV Bạch Mai</h3>
+                    <p><strong>Chẩn đoán:</strong> Tiền tiểu đường type 2<br>
+                    <strong>Điều trị:</strong> Metformin 500mg x 2 lần/ngày<br>
+                    <strong>BS:</strong> Trần Thị B</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">01/09/2025</div>
+                    <h3>Khám tổng quát - BV Quân Y</h3>
+                    <p><strong>Chẩn đoán:</strong> Sức khỏe tổng quát tốt<br>
+                    <strong>Ghi chú:</strong> Theo dõi đường huyết định kỳ<br>
+                    <strong>BS:</strong> Lê Văn C</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">20/07/2025</div>
+                    <h3>Khám tim mạch - BV Tuệ Tĩnh</h3>
+                    <p><strong>Chẩn đoán:</strong> Huyết áp ổn định<br>
+                    <strong>Điều trị:</strong> Tiếp tục theo dõi<br>
+                    <strong>BS:</strong> Phạm Thị D</p>
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- Health Overview Dashboard -->
+        <div class="health-overview" style="margin: 2.5rem 0;">
+            <div class="lab-results">
+                <h2><i class="fas fa-chart-line"></i> Chỉ số sức khỏe tổng quan</h2>
+                <div class="lab-grid">
+                    <div class="lab-item normal" style="text-align: center;">
+                        <div style="width: 100px; height: 100px; margin: 0 auto 1rem; border: 8px solid #27ae60; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; color: #27ae60;">
+                            92%
+                        </div>
+                        <h3>Chỉ số sức khỏe</h3>
+                        <p>Rất tốt • Theo dõi đều đặn</p>
+                    </div>
+                    <div class="lab-item normal">
+                        <div class="lab-value" style="font-size: 2rem; color: #27ae60;">8.1</div>
+                        <h3>Tuân thủ điều trị</h3>
+                        <p>/10 điểm • Uống thuốc đúng giờ</p>
+                    </div>
+                    <div class="lab-item warning">
+                        <div class="lab-value" style="font-size: 2rem; color: #f39c12;">3</div>
+                        <h3>Ngày còn lại</h3>
+                        <p>Thuốc Metformin sắp hết</p>
+                    </div>
+                    <div class="lab-item">
+                        <div class="lab-value" style="font-size: 2rem; color: #667eea;">15</div>
+                        <h3>Lượt khám</h3>
+                        <p>Từ đầu năm 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend Chart - ĐÃ SỬA ĐẸP, HÀI HÒA -->
+<div class="lab-results" style="margin-bottom: 2.5rem;">
+    <h2><i class="fas fa-chart-bar"></i> Xu hướng HbA1c (6 tháng gần nhất)</h2>
+    <div style="background: white; padding: 1.8rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); position: relative;">
+        <!-- Y-axis labels -->
+        <div style="position: absolute; left: 10px; top: 20px; font-size: 0.85rem; color: #7f8c8d; line-height: 1.8;">
+            <div>8.0%</div>
+            <div>7.5%</div>
+            <div>7.0%</div>
+            <div>6.5%</div>
+            <div>6.0%</div>
+        </div>
+
+        <!-- Chart Container -->
+        <div style="margin-left: 50px; display: flex; justify-content: space-around; align-items: end; height: 200px; gap: 10px; padding: 10px 0;">
+            <!-- Tháng 05 -->
+            <div class="chart-bar" data-value="7.8" style="height: 90%;">
+                <div class="bar" style="height: 90%; background: linear-gradient(to top, #43e97b, #38f9d7);"></div>
+                <p><strong>05</strong><br><span class="value">7.8%</span></p>
+            </div>
+            <!-- Tháng 06 -->
+            <div class="chart-bar" data-value="7.5" style="height: 75%;">
+                <div class="bar" style="height: 75%;"></div>
+                <p><strong>06</strong><br><span class="value">7.5%</span></p>
+            </div>
+            <!-- Tháng 07 -->
+            <div class="chart-bar" data-value="7.3" style="height: 65%;">
+                <div class="bar" style="height: 65%;"></div>
+                <p><strong>07</strong><br><span class="value">7.3%</span></p>
+            </div>
+            <!-- Tháng 08 -->
+            <div class="chart-bar" data-value="7.2" style="height: 60%;">
+                <div class="bar" style="height: 60%;"></div>
+                <p><strong>08</strong><br><span class="value">7.2%</span></p>
+            </div>
+            <!-- Tháng 09 -->
+            <div class="chart-bar" data-value="7.2" style="height: 60%;">
+                <div class="bar" style="height: 60%;"></div>
+                <p><strong>09</strong><br><span class="value">7.2%</span></p>
+            </div>
+            <!-- Tháng 10 -->
+            <div class="chart-bar" data-value="7.2" style="height: 60%;">
+                <div class="bar" style="height: 60%;"></div>
+                <p><strong>10</strong><br><span class="value">7.2%</span></p>
+            </div>
+        </div>
+
+        <!-- Kết luận -->
+        <p style="text-align: center; margin-top: 1.2rem; color: #27ae60; font-weight: 600; font-size: 1rem;">
+            <i class="fas fa-arrow-down" style="color: #27ae60;"></i> 
+            Đang cải thiện ổn định – Giữ vững!
+        </p>
+    </div>
+</div>
+
+<!-- CSS bổ sung cho biểu đồ -->
+<style>
+.chart-bar {
+    text-align: center;
+    flex: 1;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+.chart-bar:hover {
+    transform: translateY(-5px);
+}
+.chart-bar .bar {
+    width: 38px;
+    margin: 0 auto 8px;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(to top, #43e97b, #38f9d7);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.chart-bar .bar::after {
+    content: attr(data-value);
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c3e50;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+.chart-bar:hover .bar::after {
+    opacity: 1;
+}
+.chart-bar p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+.chart-bar .value {
+    font-weight: bold;
+    color: #27ae60;
+    font-size: 0.95rem;
+}
+@media (max-width: 600px) {
+    .chart-bar .bar { width: 28px; }
+    .chart-bar p { font-size: 0.8rem; }
+}
+</style>
+
+        <!-- Next Appointment & Doctor Suggestion -->
+        <div class="lab-results" style="margin-bottom: 2.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 280px; background: white; padding: 1.8rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center;">
+                <div style="width: 70px; height: 70px; background: var(--warning); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.6rem;">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Lịch hẹn tiếp theo</h3>
+                <p style="font-size: 1.1rem; margin: 0.5rem 0;"><strong>20/11/2025</strong></p>
+                <p>Khám định kỳ • BS Trưởng Khoa Nguyễn Chí Đạt<br>BV Bạch Mai • 8:30 AM</p>
+                <button class="btn btn-success" style="margin-top: 1rem; width: 100%;">
+                    <i class="fas fa-bell"></i> Nhắc tôi
+                </button>
+            </div>
+
+            <div style="flex: 1; min-width: 280px; background: white; padding: 1.8rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                <h3><i class="fas fa-user-md"></i> Bác sĩ theo dõi</h3>
+                <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+                    <img src="https://kenh14cdn.com/2020/2/8/photo-1-1581128563601464814467.jpg" alt="BS. Eun Chae" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid #eee;">
+                    <div>
+                        <strong>BS. Eun Chae</strong><br>
+                        <small>Chuyên khoa Nội tiết</small><br>
+                        <small style="color: #27ae60;"><i class="fas fa-star"></i> 4.9 (127 đánh giá)</small>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 1rem; width: 100%;">
+                    <i class="fas fa-comment-medical"></i> Tư vấn online
+                </button>
+            </div>
+        </div>
+    <div class="doctor-card">
+                    <img src="https://vnn-imgs-a1.vgcloud.vn/img2.infonet.vn/w490/Uploaded/2020/rydrkxrxqk/2020_03_02/1.png?width=260&s=l-u4CWoPDb7t8fAHRu6BkQ" 
+                         alt="BS. Nguyễn Văn Minh" 
+                         class="doctor-avatar">
+                    <div class="doctor-info">
+                        <div class="doctor-name">BS. Nguyễn Văn Minh</div>
+                        <div class="doctor-specialty">Tim mạch</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i> 4.8 (95 đánh giá)
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary btn-small">
+                                <i class="fas fa-comment"></i> Tư vấn
+                            </button>
+                            <button class="btn btn-success btn-small">
+                                <i class="fas fa-calendar"></i> Đặt lịch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <img src="https://img.freepik.com/free-photo/woman-doctor-wearing-lab-coat-with-stethoscope-isolated_1303-29791.jpg" 
+                         alt="BS. Trần Thị Lan" 
+                         class="doctor-avatar">
+                    <div class="doctor-info">
+                        <div class="doctor-name">BS. Trần Thị Lan</div>
+                        <div class="doctor-specialty">Dinh dưỡng</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i> 4.9 (112 đánh giá)
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary btn-small">
+                                <i class="fas fa-comment"></i> Tư vấn
+                            </button>
+                            <button class="btn btn-success btn-small">
+                                <i class="fas fa-calendar"></i> Đặt lịch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <img src="https://img.freepik.com/free-photo/pleased-young-female-doctor-wearing-medical-robe-stethoscope-around-neck-standing-with-closed-posture_409827-254.jpg" 
+                         alt="BS. Lê Thị Mai" 
+                         class="doctor-avatar">
+                    <div class="doctor-info">
+                        <div class="doctor-name">BS. Lê Thị Mai</div>
+                        <div class="doctor-specialty">Nội tổng quát</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i> 4.7 (88 đánh giá)
+                        </div>
+                        <div class="doctor-actions">
+                            <button class="btn btn-primary btn-small">
+                                <i class="fas fa-comment"></i> Tư vấn
+                            </button>
+                            <button class="btn btn-success btn-small">
+                                <i class="fas fa-calendar"></i> Đặt lịch
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-contact">
+            <h4>Liên hệ HOSPITAL CHIDAT</h4>
+            <p>Địa chỉ: 123 Đường Sức Khỏe, Quận A, Thành phố B</p>
+            <p>Hotline: <strong>1900 1234</strong> • Email: <a href="mailto:info@chidat-hospital.vn">info@chidat-hospital.vn</a></p>
+            <div class="social" aria-hidden="false">
+              <a class="facebook" href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a class="twitter" href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a class="linkedin" href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Liên kết nhanh</h4>
+            <a href="index.html">Trang chủ</a>
+            <a href="sharing.html">Chia sẻ</a>
+            <a href="settinga.html">Cài đặt</a>
+          </div>
+
+          <div class="footer-about">
+            <h4>Về HOSPITAL CHIDAT</h4>
+            <p>Hệ thống quản lý hồ sơ bệnh án điện tử — an toàn, bảo mật và dễ sử dụng. Phiên bản demo cho mục đích học tập.</p>
+            <p style="font-size:0.85rem; color:#6b8291; margin-top:8px;">Mở cửa: T2–T6 • 07:00 - 17:00</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <small>© 2025 HOSPITAL CHIDAT — Bảo lưu mọi quyền. Thiết kế bởi team của NguyenChiDat.</small>
+        </div>
+      </div>
+    </footer>
+    <!-- /Footer -->
+
+    <script>
+        function editProfile() {
+            alert('Mở form chỉnh sửa thông tin cá nhân...');
+        }
+    </script>
+    <script>
+    // Bật/tắt Dark Mode
+    function toggleDarkMode() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', isDark);
+    }
+
+    // Load trạng thái khi mở trang
+    document.addEventListener('DOMContentLoaded', () => {
+        const isDark = localStorage.getItem('darkMode') === 'true';
+        document.body.classList.toggle('dark-mode', isDark);
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) toggle.checked = isDark;
+    });
+</script>
+</body>
+</html>

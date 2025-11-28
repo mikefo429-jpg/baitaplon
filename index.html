@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOSPITAL CHIDAT - Quản Lý Hồ Sơ Bệnh Án</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --danger: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            --info: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.2);
+            --shadow-hover: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo ảnh */
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: inherit;
+        }
+        .logo-img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .notification {
+            position: relative;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .notification:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero/banner */
+        .hero {
+            margin: 1.5rem 0;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+        }
+        .hero-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform .45s ease;
+        }
+        .hero:hover .hero-img { transform: scale(1.03); }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary);
+        }
+
+        .stat-card.success::before { background: var(--success); }
+        .stat-card.warning::before { background: var(--warning); }
+        .stat-card.danger::before { background: var(--danger); }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Recent Updates */
+        .updates-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-top: 2rem;
+        }
+
+        .update-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-left: 4px solid var(--success);
+            margin-bottom: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .update-item:hover {
+            background: var(--white);
+            transform: translateX(10px);
+        }
+
+        .update-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            background: var(--success);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        /* Gallery Section - MỚI THÊM */
+.gallery-section {
+    margin-top: 3rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+    height: 300px;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    padding: 2rem;
+    color: white;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.gallery-overlay p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+/* Services Section - MỚI THÊM */
+.services-section {
+    margin-top: 3rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.service-card {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.service-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.service-card h4 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.service-card p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+        /* Footer (thay đổi để chữ nổi và hài hoà hơn) */
+        .site-footer {
+            margin-top: 40px;
+            background: linear-gradient(180deg, rgba(247,250,255,0.96), rgba(240,242,255,0.96));
+            border-top: 1px solid rgba(79,70,229,0.06); /* subtle purple line */
+            padding: 40px 0;
+            color: #334155; /* chính: slate-700 */
+            box-shadow: 0 -6px 30px rgba(15,23,42,0.04);
+        }
+        .footer-grid {
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-contact, .footer-links, .footer-about {
+            min-width: 220px;
+            max-width: 420px;
+        }
+        .footer-contact h4,
+        .footer-links h4,
+        .footer-about h4 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #4f46e5; /* indigo accent to match theme */
+            letter-spacing: 0.2px;
+        }
+        .footer-contact p, .footer-about p {
+            margin: 6px 0;
+            color: #475569; /* darker muted for readability */
+            font-size: 0.97rem;
+            line-height: 1.45;
+        }
+        .footer-links a {
+            display: block;
+            color: #334155;
+            text-decoration: none;
+            margin: 6px 0;
+            font-weight: 700;
+            transition: color .14s ease, transform .12s ease;
+        }
+        .footer-links a:hover {
+            color: #4f46e5;
+            transform: translateX(4px);
+            text-decoration: none;
+        }
+        .social {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 22px rgba(79,70,229,0.08);
+            transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+            opacity: 0.98;
+        }
+        .social a.facebook { background: #3b5998; }
+        .social a.twitter  { background: #1da1f2; }
+        .social a.linkedin { background: #0a66c2; }
+        .social a:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(79,70,229,0.12); opacity: 1; }
+
+        .footer-bottom {
+            margin-top: 20px;
+            text-align: center;
+            color: #64748b; /* subdued but readable */
+            font-size: 0.92rem;
+            border-top: 1px dashed rgba(15,23,42,0.04);
+            padding-top: 14px;
+        }
+
+        @media (max-width: 800px) {
+            .footer-grid { gap: 16px; }
+            .footer-contact, .footer-links, .footer-about { width: 100%; }
+            .site-footer { padding: 28px 0; }
+        }
+
+        /* Small screens */
+        @media (max-width: 650px) {
+          .nav-links { gap: 0.4rem; padding-bottom: 0.2rem; }
+          .nav-links a { padding: 0.5rem 0.8rem; font-size: 0.95rem; }
+        }
+
+        @media (max-width: 700px) {
+            .logo-img { width:44px; height:44px; }
+            .hero-img { height:140px; }
+        }
+        /* === THÊM PHẦN MỚI: COMPACT MOBILE === */
+    @media (max-width: 768px) {
+        .container { padding: 12px !important; }
+        h1, h2 { margin: 1.2rem 0 0.8rem !important; font-size: 1.4rem !important; }
+        h3, h4 { margin: 0.5rem 0 0.3rem !important; font-size: 1.1rem !important; }
+
+        .hero-img { height: 140px !important; min-height: 120px !important; }
+        .hero .hero-card { margin: 0 -12px; border-radius: 0; }
+
+        .stats-grid { grid-template-columns: 1fr !important; gap: 0.8rem !important; }
+        .stat-card {
+            padding: 1rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 1rem !important;
+        }
+        .stat-icon { font-size: 2rem !important; margin: 0 !important; }
+        .stat-number { font-size: 1.8rem !important; margin: 0 !important; }
+        .stat-card h3 { margin: 0 !important; font-size: 1rem !important; }
+        .stat-card p { margin: 0.2rem 0 0 !important; font-size: 0.85rem !important; }
+
+        .updates-section { padding: 1.2rem !important; }
+        .update-item {
+            flex-direction: row !important;
+            align-items: flex-start;
+            padding: 0.8rem !important;
+            gap: 0.8rem;
+        }
+        .update-icon { margin: 0 !important; padding: 8px !important; font-size: 1.2rem !important; flex-shrink: 0; }
+        .update-item h4 { font-size: 1rem !important; margin: 0 !important; }
+        .update-item p { font-size: 0.85rem !important; margin: 0.2rem 0 0 !important; }
+
+        .gallery-grid, .services-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
+        .gallery-item, .service-card { height: 180px !important; }
+        .gallery-overlay { display: none !important; }
+        .service-card {
+            display: flex !important;
+            align-items: center !important;
+            gap: 1rem !important;
+            padding: 1rem !important;
+            text-align: left !important;
+        }
+        .service-card img { width: 60px !important; height: 60px !important; margin: 0 !important; }
+        .service-card h4 { margin: 0 !important; font-size: 1rem !important; }
+        .service-card p { margin: 0.2rem 0 0 !important; font-size: 0.85rem !important; }
+
+        .site-footer { padding: 1.5rem 0 !important; }
+        .footer-grid { gap: 1.5rem !important; text-align: center; }
+        .footer-links a { font-size: 0.95rem !important; }
+        .social { justify-content: center; margin-top: 0.5rem; }
+        .footer-bottom { font-size: 0.8rem !important; padding-top: 1rem !important; }
+
+        .nav-links a { padding: 0.5rem 0.7rem !important; font-size: 0.9rem !important; }
+    }
+
+    @media (max-width: 600px) {
+        .stat-card:hover, .gallery-item:hover, .service-card:hover, .hero:hover .hero-img {
+            transform: none !important;
+            box-shadow: var(--shadow) !important;
+        }
+    }
+/* === DARK MODE - CHỮ RÕ, DỄ ĐỌC 100% === */
+body.dark-mode {
+    background: linear-gradient(135deg, #121212 0%, #1a1a2e 50%, #16213e 100%);
+    color: #f0f0f0 !important; /* Chữ sáng rõ */
+    transition: background 0.5s ease, color 0.3s ease;
+}
+
+body.dark-mode .header,
+body.dark-mode .stat-card,
+body.dark-mode .updates-section,
+body.dark-mode .service-card,
+body.dark-mode .settings-container,
+body.dark-mode .hero-card,
+body.dark-mode .site-footer {
+    background: rgba(25, 25, 35, 0.98) !important;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(70, 70, 100, 0.4);
+    color: #f5f5f5 !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode h1, 
+body.dark-mode h2, 
+body.dark-mode h3, 
+body.dark-mode h4, 
+body.dark-mode h5, 
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode strong,
+body.dark-mode small {
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .stat-number {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode .update-item {
+    background: rgba(40, 40, 60, 0.7);
+    border-left: 4px solid #4facfe;
+    color: #f0f0f0;
+}
+
+body.dark-mode .gallery-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.7));
+    color: #ffffff;
+}
+
+body.dark-mode .footer-contact h4,
+body.dark-mode .footer-links h4,
+body.dark-mode .footer-about h4 {
+    color: #a78bfa !important;
+}
+
+body.dark-mode .footer-links a {
+    color: #e0e0ff !important;
+}
+
+body.dark-mode .footer-links a:hover {
+    color: #c4b5fd !important;
+}
+
+body.dark-mode .footer-bottom {
+    color: #bbbbbb !important;
+    border-top: 1px dashed rgba(120, 120, 200, 0.2);
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: rgba(50, 50, 70, 0.9);
+    border: 1px solid #666;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #bbbbbb !important;
+}
+
+body.dark-mode .hero-img {
+    filter: brightness(0.8) contrast(1.15);
+}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://phuongnamvina.com/img_data/images/logo-benh-vien.jpg" alt="Bệnh viện CHIDAT" class="logo-img">
+                    <span class="brand"><i class="fas fa-heartbeat" aria-hidden="true"></i> HOSPITAL CHIDAT</span>
+                </div>
+                <div class="user-section">
+                    <div class="notification" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="font-weight: bold;">Trần Khánh Nhung </div>
+                        <div style="font-size: 0.9rem; opacity: 0.7;">Bệnh nhân Premium của viện</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <style>
+        .nav-tabs { margin-top: 1rem; }
+        .nav-tabs .nav-content {
+          background: rgba(255,255,255,0.9);
+          backdrop-filter: blur(8px);
+          padding: 0.5rem 1rem;
+          border-radius: 14px;
+          box-shadow: var(--shadow);
+        }
+        .nav-links {
+          list-style: none;
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+          margin: 0;
+          padding: 0;
+          overflow-x: auto;
+        }
+        .nav-links a {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.6rem;
+          padding: 0.6rem 1rem;
+          border-radius: 10px;
+          text-decoration: none;
+          color: rgba(44,62,80,0.9);
+          font-weight: 600;
+          transition: transform 0.18s, box-shadow 0.18s, background 0.18s, color 0.18s;
+          white-space: nowrap;
+          background: rgba(206, 199, 199, 0.6);
+        }
+        .nav-links a:hover {
+          transform: translateY(-3px);
+          box-shadow: var(--shadow-hover);
+        }
+        .nav-links a i { width: 18px; text-align: center; color: inherit; }
+
+        /* Active tab style */
+        .nav-links a.active {
+          background: var(--primary);
+          color: white;
+          -webkit-background-clip: text;
+          background-clip: text;
+          box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+        }
+        /* === NAV TABS HÀI HÒA & ĐỒNG BỘ DARK MODE === */
+.nav-tabs {
+    margin: 1rem 0;
+}
+
+.nav-tabs .container {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1rem;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    min-width: max-content;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #2c3e50;
+    background: transparent;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    background: rgba(102, 126, 234, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.nav-links a.active {
+    background: var(--primary);
+    color: white !important;
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.3);
+}
+
+/* === DARK MODE CHO NAV TABS === */
+body.dark-mode .nav-tabs .container {
+    background: rgba(25, 25, 35, 0.98) !important;
+    border: 1px solid rgba(70, 70, 100, 0.4) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .nav-links a {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .nav-links a:hover {
+    background: rgba(102, 126, 234, 0.25) !important;
+}
+
+body.dark-mode .nav-links a.active {
+    background: linear-gradient(90deg, #667eea, #764ba2) !important;
+    color: white !important;
+}
+      </style>
+
+      <div class="nav-content container" style="padding-left:0; padding-right:0;">
+        <ul class="nav-links">
+          <li><a href="bìa.html"><i class="fas fa-book-open"></i> Bìa</a></li>
+          <li><a href="index.html"><i class="fas fa-tachometer-alt"></i>Trang chủ</a></li>
+          <li><a href="profile.html"><i class="fas fa-user-md"></i><span>Hồ sơ</span></a></li>
+          <li><a href="sharing.html"><i class="fas fa-share-alt"></i><span>Chia sẻ</span></a></li>
+          <li><a href="settinga.html"><i class="fas fa-cog"></i><span>Cài đặt</span></a></li>
+        </ul>
+      </div>
+    </nav>
+    <section class="hero container" aria-hidden="false" style="display:flex; justify-content:center; align-items:center; margin-top:1.5rem;"></section>
+        <div class="hero-card" style="position:relative; border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin:0 auto; width:100%; max-width:1100px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02)); border:1px solid rgba(255,255,255,0.06);">
+            <picture>
+                <!-- provide multiple sizes for better crispness on large screens -->
+                <source srcset="https://img.freepik.com/free-vector/digital-health-medical-research-background-with-heartbeat-line_1017-50392.jpg?semt=ais_hybrid&w=1400 1400w, https://img.freepik.com/free-vector/digital-health-medical-research-background-with-heartbeat-line_1017-50392.jpg?semt=ais_hybrid&w=900 900w" sizes="(min-width:1200px) 1200px, 100vw">
+                <img
+                    class="hero-img"
+                    src="https://img.freepik.com/free-vector/digital-health-medical-research-background-with-heartbeat-line_1017-50392.jpg?semt=ais_hybrid&w=900&q=80"
+                    alt="Bệnh viện CHIDAT - Hình ảnh"
+                    loading="lazy"
+                    style="width:100%; display:block; object-fit:cover; object-position:center center; height:40vh; min-height:180px; max-height:420px; transition:transform .45s ease, filter .3s ease; filter:contrast(1.03) saturate(1.05);"
+                >
+            </picture>
+
+            <!-- subtle dark gradient so white text is readable and image looks even -->
+            <div style="position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(2,6,23,0.12) 0%, rgba(2,6,23,0.06) 40%, rgba(255,255,255,0) 100%);"></div>
+
+            <!-- caption / branding on the image -->
+            <div style="position:absolute; left:24px; bottom:20px; color:#fff; text-shadow:0 6px 24px rgba(0,0,0,0.45);">
+                <h2 style="margin:0; font-size:1.4rem; font-weight:800; letter-spacing:0.3px;">HOSPITAL CHIDAT</h2>
+                <p style="margin:6px 0 0; font-size:0.95rem; opacity:0.95;">Hệ thống quản lý hồ sơ bệnh án — an toàn, bảo mật và dễ sử dụng</p>
+            </div>
+        </div>
+    </section></div>
+
+    <div class="container">
+        <h1 style="color: white; margin: 2rem 0 1rem 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+            <i class="fas fa-tachometer-alt"></i> Tổng quan hệ thống
+        </h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-file-medical"></i></div>
+                <div class="stat-number">1,247</div>
+                <h3>Tổng hồ sơ</h3>
+                <p>Hồ sơ bệnh án đã lưu trữ an toàn</p>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-icon" style="background: var(--success); color: white; padding: 10px; border-radius: 50%;">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-number" style="background: var(--success);">23</div>
+                <h3>Kết quả mới</h3>
+                <p>Xét nghiệm cần xem xét</p>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-icon" style="background: var(--warning); color: white; padding: 10px; border-radius: 50%;">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-number" style="background: var(--warning);">5</div>
+                <h3>Lịch hẹn</h3>
+                <p>Cuộc hẹn sắp tới với BS Mason Nguyen</p>
+            </div>
+            <div class="stat-card danger">
+                <div class="stat-icon" style="background: var(--danger); color: white; padding: 10px; border-radius: 50%;">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <div class="stat-number" style="background: var(--danger);">12</div>
+                <h3>Chia sẻ hoạt động</h3>
+                <p>Hồ sơ đang được cập nhật</p>
+            </div>
+        </div>
+
+        <div class="updates-section">
+            <h2><i class="fas fa-clock"></i> Cập nhật gần đây</h2>
+            <div class="update-item">
+                <div class="update-icon"><i class="fas fa-vial"></i></div>
+                <div>
+                    <h4>Kết quả xét nghiệm máu - 15/10/2025</h4>
+                    <p>Mới cập nhật từ BV BẠCH MAI • HbA1c: 7.2% (Bình thường)</p>
+                </div>
+            </div>
+            <div class="update-item">
+                <div class="update-icon" style="background: var(--warning);"><i class="fas fa-prescription-bottle-alt"></i></div>
+                <div>
+                    <h4>Toa thuốc mới - 12/10/2025</h4>
+                    <p>BS. Trần Thị Thái Nga kê đơn • Metformin 500mg</p>
+                </div>
+            </div>
+            <div class="update-item">
+                <div class="update-icon" style="background: var(--info);"><i class="fas fa-stethoscope"></i></div>
+                <div>
+                    <h4>Lịch hẹn khám - 20/10/2025</h4>
+                    <p>Nhắc nhở: Khám nội tiết định kỳ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- PHẦN MỚI: Gallery Section -->
+        <div class="gallery-section">
+            <h2 style="color: white; margin: 2rem 0 1rem 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                <i class="fas fa-images"></i> Thư viện hình ảnh bệnh viện
+            </h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://img.freepik.com/free-photo/doctor-with-stethoscope-hands-hospital-background_1423-1.jpg" alt="Bác sĩ chuyên nghiệp">
+                    <div class="gallery-overlay">
+                        <h4>Đội ngũ bác sĩ</h4>
+                        <p>Chuyên gia giàu kinh nghiệm hàng đầu</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://img.freepik.com/free-photo/medical-banner-with-doctor-wearing-goggles_23-2149611193.jpg" alt="Thiết bị y tế hiện đại">
+                    <div class="gallery-overlay">
+                        <h4>Thiết bị hiện đại</h4>
+                        <p>Công nghệ y tế tiên tiến nhất</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://afamilycdn.com/2019/11/25/photo-2-15746602598891524577874-1574660840289-15746608402902138958576.jpg" alt="Hành lang bệnh viện">
+                    <div class="gallery-overlay">
+                        <h4>Cơ sở vật chất</h4>
+                        <p>Môi trường sạch sẽ, thoáng mát</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://png.pngtree.com/background/20231212/original/pngtree-professional-young-team-or-group-of-doctors-professional-nurse-people-photo-picture-image_6787777.jpg" alt="Y tá chăm sóc">
+                    <div class="gallery-overlay">
+                        <h4>Chăm sóc tận tâm</h4>
+                        <p>Đội ngũ y tá chuyên nghiệp 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN MỚI: Services Section -->
+        <div class="services-section">
+            <h2 style="color: white; margin: 2rem 0 1rem 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                <i class="fas fa-hospital"></i> Dịch vụ y tế
+            </h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://img.freepik.com/free-photo/medical-technology-background-with-male-doctor_23-2148847903.jpg" alt="Khám tổng quát">
+                    <h4>Khám tổng quát</h4>
+                    <p>Khám sức khỏe định kỳ, tầm soát bệnh</p>
+                </div>
+                <div class="service-card">
+                    <img src="https://media.istockphoto.com/id/1334095553/vi/anh/nh%C3%A0-khoa-h%E1%BB%8Dc-pipetting-m%E1%BA%ABu-v%C3%A0o-m%E1%BB%99t-l%E1%BB%8D-%C4%91%E1%BB%83-x%C3%A9t-nghi%E1%BB%87m-dna.jpg?s=612x612&w=0&k=20&c=SxLdCZSTw0hbuAKtC4h5lCAVL-a5u3ikodBEPFf6Rm0=" alt="Xét nghiệm">
+                    <h4>Xét nghiệm</h4>
+                    <p>Xét nghiệm máu, nước tiểu, sinh hóa</p>
+                </div>
+                <div class="service-card">
+                    <img src="https://ydtn.edu.vn/wp-content/uploads/2022/04/chuan-doan-hinh-anh.jpg" alt="Chẩn đoán hình ảnh">
+                    <h4>Chẩn đoán hình ảnh</h4>
+                    <p>X-quang, CT, MRI, siêu âm</p>
+                </div>
+                <div class="service-card">
+                    <img src="data:image/png;base64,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" alt="Cấp cứu 24/7">
+                    <h4>Cấp cứu 24/7</h4>
+                    <p>Sẵn sàng phục vụ mọi lúc</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer: thông tin liên hệ / linh tinh -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-contact">
+            <h4>Liên hệ HOSPITAL CHIDAT</h4>
+            <p>Địa chỉ: 123 Đường Sức Khỏe, Quận A, Thành phố B</p>
+            <p>Hotline: <strong>1900 1234</strong> • Email: <a href="mailto:info@chidat-hospital.vn">info@chidat-hospital.vn</a></p>
+            <div class="social" aria-hidden="false">
+              <a class="facebook" href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a class="twitter" href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+              <a class="linkedin" href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Liên kết nhanh</h4>
+            <a href="profile.html">Hồ sơ</a>
+            <a href="sharing.html">Chia sẻ</a>
+            <a href="settinga.html">Cài đặt</a>
+          </div>
+
+          <div class="footer-about">
+            <h4>Về HOSPITAL CHIDAT</h4>
+            <p>Hệ thống quản lý hồ sơ bệnh án điện tử — an toàn, bảo mật và dễ sử dụng. Phiên bản demo cho mục đích học tập.</p>
+            <p style="font-size:0.85rem; color:#000000; margin-top:8px;">Mở cửa: T2–T6 • 07:00 - 17:00</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <small>© 2025 HOSPITAL CHIDAT — Bảo lưu mọi quyền. Thiết kế bởi team của NguyenChiDat.</small>
+        </div>
+      </div>
+    </footer>
+    <!-- /Footer -->
+
+    <script>
+        function showNotifications() {
+            alert('🔔 3 thông báo mới:\n• Kết quả xét nghiệm máu\n• Lịch hẹn 20/10\n• Cập nhật bảo mật');
+        }
+    </script>
+    <script>
+    // Bật/tắt Dark Mode
+    function toggleDarkMode() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', isDark);
+    }
+
+    // Load trạng thái khi mở trang
+    document.addEventListener('DOMContentLoaded', () => {
+        const isDark = localStorage.getItem('darkMode') === 'true';
+        document.body.classList.toggle('dark-mode', isDark);
+        const toggle = document.getElementById('darkModeToggle');
+        if (toggle) toggle.checked = isDark;
+    });
+</script>
+</body>
+</html>
